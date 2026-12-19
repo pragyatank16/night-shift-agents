@@ -2,7 +2,7 @@
  * Fixer Agent: hands each chosen issue to Tirion by running `tirion --prompt` as a command,
  * then runs the tests and checks the result.
  */
-import { execSync } from 'node:child_process';
+import { execSync, execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 
 export class FixerAgent {
@@ -25,18 +25,35 @@ export class FixerAgent {
         throw new Error(`Tirion binary does not exist at specified path: ${tirionBin}`);
       }
 
-      const promptEscaped = prompt.replace(/"/g, '\\"');
-      const cmd = `"${tirionBin}" --prompt "${promptEscaped}"`;
+      const promptArg = prompt;
       
       let attempts = 0;
       let maxAttempts = 3;
       let success = false;
       let output = '';
 
+      const safeEnv = {
+        SystemRoot: process.env.SystemRoot || 'C:\\Windows',
+        TEMP: process.env.TEMP || process.env.TMP || 'C:\\Windows\\Temp',
+        TMP: process.env.TMP || process.env.TEMP || 'C:\\Windows\\Temp',
+        NODE_ENV: process.env.NODE_ENV || 'development'
+      };
+      ['USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'HOMEDRIVE', 'HOMEPATH'].forEach(key => {
+        if (process.env[key]) {
+          safeEnv[key] = process.env[key];
+        }
+      });
+
       while (attempts < maxAttempts && !success) {
         attempts++;
         try {
-          output = execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 120000 });
+          output = execFileSync(tirionBin, ['--prompt', promptArg], {
+            encoding: 'utf8',
+            stdio: ['ignore', 'pipe', 'pipe'],
+            timeout: 120000,
+            shell: false,
+            env: safeEnv
+          });
           success = true;
           this.logger.log('Fixer', 'info', `Tirion completed successfully for issue ${issue.key}`, { attempt: attempts });
         } catch (err) {
@@ -49,9 +66,14 @@ export class FixerAgent {
         }
       }
 
-      // Run tests to check result
+      // Run tests to check result using execFileSync with process.execPath and shell: false
       this.logger.log('Fixer', 'info', 'Running test suite to verify changes...');
-      const testResult = execSync('npm test', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+      const testResult = execFileSync(process.execPath, ['--test', 'src/**/*.test.js'], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+        shell: false,
+        env: safeEnv
+      });
       this.logger.log('Fixer', 'info', 'Tests passed successfully after fix.', { testOutput: testResult.slice(0, 500) });
 
       return { success: true, issueKey: issue.key, output, testResult };
