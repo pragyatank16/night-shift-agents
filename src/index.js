@@ -97,4 +97,6 @@ async function main() {
   }
 }
 
-main();
+main().catch(err => {
+  console.error('Unhandled fatal error in main:', err);
+});

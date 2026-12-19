@@ -13,5 +13,5 @@ export function subtract(a, b) {
 
 export function isValidIssueKey(key) {
   if (!key || typeof key !== 'string') return false;
-  return /^[A-Z0-9_-]+$|^[a-z0-9_]+$/.test(key);
+  return /^[A-Za-z0-9_-]+$/.test(key);
 }

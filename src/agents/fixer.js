@@ -3,6 +3,7 @@
  * then runs the tests and checks the result.
  */
 import { execSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 
 export class FixerAgent {
   constructor(logger) {
@@ -16,8 +17,16 @@ export class FixerAgent {
 
     try {
       this.logger.log('Fixer', 'info', `Invoking Tirion via CLI for issue ${issue.key}...`);
-      // Run tirion --prompt as a command with timeout / retry logic if needed
-      const cmd = `tirion --prompt "${prompt.replace(/"/g, '\\"')}"`;
+      const tirionBin = process.env.TIRION_BIN;
+      if (!tirionBin) {
+        throw new Error('TIRION_BIN environment variable is not set.');
+      }
+      if (!existsSync(tirionBin)) {
+        throw new Error(`Tirion binary does not exist at specified path: ${tirionBin}`);
+      }
+
+      const promptEscaped = prompt.replace(/"/g, '\\"');
+      const cmd = `"${tirionBin}" --prompt "${promptEscaped}"`;
       
       let attempts = 0;
       let maxAttempts = 3;

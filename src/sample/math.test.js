@@ -15,6 +15,8 @@ test('subtract function subtracts two numbers correctly', () => {
 test('isValidIssueKey validates keys correctly', () => {
   assert.strictEqual(isValidIssueKey('PRJ-123'), true);
   assert.strictEqual(isValidIssueKey('prg_456'), true);
+  assert.strictEqual(isValidIssueKey('MixedCase123'), true);
   assert.strictEqual(isValidIssueKey(''), false);
   assert.strictEqual(isValidIssueKey(null), false);
+  assert.strictEqual(isValidIssueKey(123), false);
 });
