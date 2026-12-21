@@ -32,15 +32,21 @@ export class FixerAgent {
       let success = false;
       let output = '';
 
-      const safeEnv = {
-        SystemRoot: process.env.SystemRoot || 'C:\\Windows',
-        TEMP: process.env.TEMP || process.env.TMP || 'C:\\Windows\\Temp',
-        TMP: process.env.TMP || process.env.TEMP || 'C:\\Windows\\Temp',
-        NODE_ENV: process.env.NODE_ENV || 'development'
-      };
-      ['USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'HOMEDRIVE', 'HOMEPATH'].forEach(key => {
-        if (process.env[key]) {
-          safeEnv[key] = process.env[key];
+      const ALLOWED_ENV_NAMES = [
+        'SystemRoot',
+        'USERPROFILE',
+        'APPDATA',
+        'LOCALAPPDATA',
+        'HOMEDRIVE',
+        'HOMEPATH',
+        'NODE_ENV',
+        'TEMP',
+        'TMP'
+      ];
+      const safeEnv = {};
+      ALLOWED_ENV_NAMES.forEach(name => {
+        if (process.env[name] !== undefined) {
+          safeEnv[name] = process.env[name];
         }
       });
 
