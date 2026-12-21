@@ -1,0 +1,47 @@
+[
+  {
+    "key": "SQ-FIX-001",
+    "rule": "javascript:S117",
+    "message": "Rename this variable to match regular expression.",
+    "component": "night-shift-agents:src/sample/math.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-002",
+    "rule": "javascript:S118",
+    "message": "Fix indentation.",
+    "component": "night-shift-agents:src/sample/math.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-003",
+    "rule": "javascript:S119",
+    "message": "Use strict equality operator.",
+    "component": "night-shift-agents:src/sample/math.js",
+    "severity": "INFO",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-004",
+    "rule": "javascript:S120",
+    "message": "Remove unused variable.",
+    "component": "night-shift-agents:src/sample/math.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-005",
+    "rule": "javascript:S121",
+    "message": "Add default case to switch statement.",
+    "component": "night-shift-agents:src/sample/math.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  }
+]

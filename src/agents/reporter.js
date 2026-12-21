@@ -2,14 +2,20 @@
  * Reporter Agent: writes a morning report (markdown file in reports/)
  * listing what was fixed, what failed, and what needs a human.
  */
-import { writeFileSync, mkdirexistsSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import * as omegaCore from '@future-agi/omega-core';
+import * as omegaSdk from '@future-agi/omega-sdk';
+import * as omegaMemory from '@future-agi/omega-memory';
 
 export class ReporterAgent {
   constructor(logger) {
     this.logger = logger;
     this.reportsDir = join(process.cwd(), 'reports');
     mkdirSync(this.reportsDir, { recursive: true });
+    this.omegaCore = omegaCore;
+    this.omegaSdk = omegaSdk;
+    this.omegaMemory = omegaMemory;
   }
 
   generateReport(results) {

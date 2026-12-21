@@ -32,7 +32,20 @@ Run tests:
 npm test
 ```
 
-Run the night crew agent team:
+### Demo Mode (Fixture Mode)
+
+If SonarQube credentials (`SONAR_TOKEN`) are missing or you want to run a local offline demonstration against sample tech-debt issues (`fixtures/issues.json`), enable fixture mode:
+
 ```bash
-npm start
+# In PowerShell:
+$env:FIXTURE_MODE='true'
+npm run night-shift
+```
+
+### Running the Night Shift Crew
+
+Run the night crew agent team with 3-minute pacing between tasks, logging to `runs/`, generating markdown morning reports in `reports/`, and stopping cleanly on rate limits / quota errors:
+
+```bash
+npm run night-shift
 ```

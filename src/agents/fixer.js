@@ -4,10 +4,16 @@
  */
 import { execSync, execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import * as omegaCore from '@future-agi/omega-core';
+import * as omegaSdk from '@future-agi/omega-sdk';
+import * as omegaMemory from '@future-agi/omega-memory';
 
 export class FixerAgent {
   constructor(logger) {
     this.logger = logger;
+    this.omegaCore = omegaCore;
+    this.omegaSdk = omegaSdk;
+    this.omegaMemory = omegaMemory;
   }
 
   async fixIssue(issue) {

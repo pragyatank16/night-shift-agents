@@ -3,19 +3,39 @@
  * and picks safe, small ones.
  */
 import fetch from 'node-fetch';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import * as omegaCore from '@future-agi/omega-core';
+import * as omegaSdk from '@future-agi/omega-sdk';
+import * as omegaMemory from '@future-agi/omega-memory';
 
 export class ScannerAgent {
   constructor(logger, config) {
     this.logger = logger;
     this.config = config;
+    this.omegaCore = omegaCore;
+    this.omegaSdk = omegaSdk;
+    this.omegaMemory = omegaMemory;
   }
 
   async scanIssues() {
     this.logger.log('Scanner', 'info', 'Scanning open SonarQube issues...');
-    const { org, projectKey, token } = this.config;
+    const { org, projectKey, token, fixtureMode } = this.config;
 
-    if (!token) {
-      this.logger.log('Scanner', 'warn', 'SONAR_TOKEN is not set in environment. Returning mock sample tech-debt issue for demonstration.');
+    if (fixtureMode || process.env.FIXTURE_MODE === 'true' || !token) {
+      this.logger.log('Scanner', 'info', 'Fixture mode active or token missing. Loading sample issues from fixtures/issues.json.');
+      try {
+        const issuesPath = join(process.cwd(), 'fixtures', 'issues.json');
+        if (existsSync(issuesPath)) {
+          const content = readFileSync(issuesPath, 'utf8');
+          const sampleIssues = JSON.parse(content);
+          this.logger.log('Scanner', 'info', `Loaded ${sampleIssues.length} issues from fixture file.`);
+          return sampleIssues;
+        }
+      } catch (err) {
+        this.logger.log('Scanner', 'warn', `Failed to load fixtures/issues.json: ${err.message}. Falling back to default sample issue.`);
+      }
+
       return [
         {
           key: 'SQ-ISSUE-SAMPLE-1',

@@ -4,14 +4,16 @@
  */
 
 export function add(a, b) {
-  return a + b;
+  const result = a + b;
+  return result;
 }
 
 export function subtract(a, b) {
-  return a - b;
+  const result = a - b;
+  return result;
 }
 
 export function isValidIssueKey(key) {
   if (!key || typeof key !== 'string') return false;
-  return /^[A-Za-z0-9_-]+$/.test(key);
+  return /^[a-z0-9_-]+$/i.test(key);
 }
