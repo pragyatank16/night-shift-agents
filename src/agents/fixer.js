@@ -4,22 +4,32 @@
  */
 import { execSync, execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import * as omegaCore from '@future-agi/omega-core';
-import * as omegaSdk from '@future-agi/omega-sdk';
-import * as omegaMemory from '@future-agi/omega-memory';
+import { join } from 'node:path';
+import { agent, runAgent, tool } from '@future-agi/omega-core';
+import { FileMemoryStore, createMemoryRecord } from '@future-agi/omega-memory';
 
 export class FixerAgent {
   constructor(logger) {
     this.logger = logger;
-    this.omegaCore = omegaCore;
-    this.omegaSdk = omegaSdk;
-    this.omegaMemory = omegaMemory;
+    this.memoryStore = new FileMemoryStore(join(process.cwd(), 'runs', 'fixer-memory.json'));
   }
 
   async fixIssue(issue) {
     this.logger.log('Fixer', 'info', `Starting fix for issue ${issue.key}: ${issue.message} (${issue.component})`);
 
-    const prompt = `Please fix the following SonarQube issue in our repository:\nIssue Key: ${issue.key}\nRule: ${issue.rule}\nMessage: ${issue.message}\nComponent: ${issue.component}\n\nPlease inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.`;
+    const testCommand = `${process.execPath} --test src/**/*.test.js`;
+    const prompt = `Please fix the following SonarQube issue in our repository:\nIssue Key: ${issue.key}\nRule: ${issue.rule}\nMessage: ${issue.message}\nComponent: ${issue.component}\n\nTo run the tests do NOT use npm or bare node. Run this exact command: ${testCommand}\n\nPlease inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.`;
+
+    // Record fix attempt in Omega memory store
+      await this.memoryStore.put(createMemoryRecord({
+      scope: 'session',
+      sessionId: 'night-shift-run',
+      topic: 'fixer-attempt',
+      content: `Attempting fix for issue ${issue.key} using Omega state`,
+      tags: ['fixer', 'sonarqube'],
+      importance: 1
+    }));
+
 
     try {
       this.logger.log('Fixer', 'info', `Invoking Tirion via CLI for issue ${issue.key}...`);
@@ -34,7 +44,7 @@ export class FixerAgent {
       const promptArg = prompt;
       
       let attempts = 0;
-      let maxAttempts = 3;
+      let maxAttempts = 2; // Quota-aware pacing: at most 2 attempts per issue
       let success = false;
       let output = '';
 
@@ -56,24 +66,43 @@ export class FixerAgent {
         }
       });
 
+      const startTime = Date.now();
+
       while (attempts < maxAttempts && !success) {
         attempts++;
         try {
           output = execFileSync(tirionBin, ['--prompt', promptArg], {
             encoding: 'utf8',
             stdio: ['ignore', 'pipe', 'pipe'],
-            timeout: 120000,
+            timeout: 600000, // Raised to 10 minutes (600,000 ms)
             shell: false,
             env: safeEnv
           });
+
+          // Check if tirion output indicates incompleteness or failure
+          if (output.includes('incomplete') || output.includes('rate limited') || output.includes('quota')) {
+            throw new Error('Tirion returned incomplete or quota-limited result.');
+          }
+
           success = true;
           this.logger.log('Fixer', 'info', `Tirion completed successfully for issue ${issue.key}`, { attempt: attempts });
         } catch (err) {
-          this.logger.log('Fixer', 'warn', `Tirion execution failed (attempt ${attempts}/${maxAttempts}): ${err.message}`);
-          if (attempts >= maxAttempts) {
-            throw err;
+          const errMsg = (err.message || '') + ' ' + (err.stderr || '');
+          const isNetworkError = /ENOTFOUND|EAI_AGAIN|ETIMEDOUT|dns error|Couldn't reach the provider|connection lost/i.test(errMsg);
+
+          if (isNetworkError) {
+            this.logger.log('Fixer', 'warn', `network down, waiting 5 minutes before retrying issue ${issue.key}...`);
+            attempts--; // do not count network error as a failed attempt
+            await new Promise(resolve => setTimeout(resolve, 300000)); // wait 5 minutes
+            continue;
           }
-          // Backoff delay before retry
+
+          // Timeout or failure counts as a failed attempt, not success
+          this.logger.log('Fixer', 'warn', `Tirion execution failed/timed out (attempt ${attempts}/${maxAttempts}): ${err.message}`);
+          if (attempts >= maxAttempts) {
+            const elapsed = Date.now() - startTime;
+            return { success: false, issueKey: issue.key, error: `Failed after ${attempts} attempts: ${err.message}`, attempts, elapsed };
+          }
           await new Promise(resolve => setTimeout(resolve, 5000 * attempts));
         }
       }
@@ -86,12 +115,15 @@ export class FixerAgent {
         shell: false,
         env: safeEnv
       });
-      this.logger.log('Fixer', 'info', 'Tests passed successfully after fix.', { testOutput: testResult.slice(0, 500) });
 
-      return { success: true, issueKey: issue.key, output, testResult };
+      const elapsed = Date.now() - startTime;
+      this.logger.log('Fixer', 'info', `Issue ${issue.key} fixed and verified in ${elapsed}ms after ${attempts} attempts.`, { testOutput: testResult.slice(0, 500) });
+
+      return { success: true, issueKey: issue.key, output, testResult, attempts, elapsed };
     } catch (err) {
+      const elapsed = 0;
       this.logger.log('Fixer', 'error', `Failed to fix issue ${issue.key}: ${err.message}`, { stderr: err.stderr });
-      return { success: false, issueKey: issue.key, error: err.message };
+      return { success: false, issueKey: issue.key, error: err.message, attempts: 2, elapsed };
     }
   }
 }

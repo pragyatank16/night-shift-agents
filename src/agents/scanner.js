@@ -5,22 +5,30 @@
 import fetch from 'node-fetch';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import * as omegaCore from '@future-agi/omega-core';
-import * as omegaSdk from '@future-agi/omega-sdk';
-import * as omegaMemory from '@future-agi/omega-memory';
+import { agent, runAgent, tool } from '@future-agi/omega-core';
+import { FileMemoryStore, createMemoryRecord } from '@future-agi/omega-memory';
 
 export class ScannerAgent {
   constructor(logger, config) {
     this.logger = logger;
     this.config = config;
-    this.omegaCore = omegaCore;
-    this.omegaSdk = omegaSdk;
-    this.omegaMemory = omegaMemory;
+    this.memoryStore = new FileMemoryStore(join(process.cwd(), 'runs', 'scanner-memory.json'));
   }
 
   async scanIssues() {
     this.logger.log('Scanner', 'info', 'Scanning open SonarQube issues...');
     const { org, projectKey, token, fixtureMode } = this.config;
+
+    // Use Omega memory store to record scan session attempt
+      await this.memoryStore.put(createMemoryRecord({
+      scope: 'session',
+      sessionId: 'night-shift-run',
+      topic: 'scanner-run',
+      content: `Scanning project ${projectKey} at org ${org}`,
+      tags: ['scanner', 'sonarqube'],
+      importance: 1
+    }));
+
 
     if (fixtureMode || process.env.FIXTURE_MODE === 'true' || !token) {
       this.logger.log('Scanner', 'info', 'Fixture mode active or token missing. Loading sample issues from fixtures/issues.json.');
@@ -76,7 +84,6 @@ export class ScannerAgent {
       }));
 
       this.logger.log('Scanner', 'info', `Found ${issues.length} issues from SonarQube Cloud.`);
-      // Pick safe, small ones (e.g., Code Smells / Minor severity)
       const safeSmallIssues = issues.filter(i => i.severity === 'MINOR' || i.severity === 'INFO' || i.type === 'CODE_SMELL');
       return safeSmallIssues.length > 0 ? safeSmallIssues : issues;
     } catch (err) {

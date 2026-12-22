@@ -1,8 +1,7 @@
 /**
  * Night Shift Agents Orchestrator
- * Runs Scanner, Fixer, and Reporter with 3-minute pacing between tasks,
- * logging to runs/ and generating reports in reports/.
- * Stops cleanly on quota errors.
+ * Runs Scanner, Fixer, and Reporter continuously for RUN_HOURS (default 6),
+ * handling network transients, pacing, and re-scanning.
  */
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -48,57 +47,92 @@ async function main() {
   const fixer = new FixerAgent(logger);
   const reporter = new ReporterAgent(logger);
 
-  let issues = [];
+  const runHours = parseFloat(process.env.RUN_HOURS || '6');
+  const startTime = Date.now();
+  const maxRunTimeMs = runHours * 3600 * 1000;
+  let exitReason = 'Completed normal execution time or finished pending issues';
+
   try {
-    issues = await scanner.scanIssues();
-  } catch (err) {
-    logger.log('Orchestrator', 'error', `Scanner failed: ${err.message}`);
-    if (err.message.includes('quota') || err.message.includes('rate limit') || err.message.includes('429')) {
-      logger.log('Orchestrator', 'error', 'Quota error detected. Stopping cleanly.');
-      process.exit(0);
-    }
-    process.exit(1);
-  }
+    while (Date.now() - startTime < maxRunTimeMs) {
+      let issues = [];
+      try {
+        issues = await scanner.scanIssues();
+      } catch (err) {
+        logger.log('Orchestrator', 'error', `Scanner failed: ${err.message}`);
+        if (err.message.includes('quota') || err.message.includes('rate limit') || err.message.includes('429')) {
+          logger.log('Orchestrator', 'error', 'Quota error detected. Stopping cleanly.');
+          exitReason = 'Stopped cleanly on quota error';
+          break;
+        }
+        // Wait 5 minutes before retrying scan on network error
+        logger.log('Orchestrator', 'warn', 'Scanner network error, waiting 5 minutes before retry...');
+        await new Promise(resolve => setTimeout(resolve, 300000));
+        continue;
+      }
 
-  logger.log('Orchestrator', 'info', `Found ${issues.length} issues to process.`);
+      logger.log('Orchestrator', 'info', `Found ${issues.length} issues to process.`);
 
-  const results = [];
-  const MAX_ISSUES = parseInt(process.env.MAX_ISSUES || '5', 10);
-  const issuesToProcess = issues.slice(0, MAX_ISSUES);
+      if (issues.length === 0) {
+        logger.log('Orchestrator', 'info', 'No issues pending. Re-scanning and sleeping for 5 minutes...');
+        await new Promise(resolve => setTimeout(resolve, 300000));
+        continue;
+      }
 
-  for (let i = 0; i < issuesToProcess.length; i++) {
-    const issue = issuesToProcess[i];
-    logger.log('Orchestrator', 'info', `Processing issue ${i + 1}/${issuesToProcess.length}: ${issue.key}`);
+      const results = [];
+      const MAX_ISSUES = parseInt(process.env.MAX_ISSUES || '5', 10);
+      const issuesToProcess = issues.slice(0, MAX_ISSUES);
 
-    try {
-      const result = await fixer.fixIssue(issue);
-      results.push(result);
-    } catch (err) {
-      logger.log('Orchestrator', 'error', `Fixer failed on ${issue.key}: ${err.message}`);
-      if (err.message.includes('quota') || err.message.includes('rate limit') || err.message.includes('429')) {
-        logger.log('Orchestrator', 'error', 'Quota error detected during fix. Stopping cleanly.');
+      for (let i = 0; i < issuesToProcess.length; i++) {
+        if (Date.now() - startTime >= maxRunTimeMs) {
+          exitReason = 'RUN_HOURS elapsed';
+          break;
+        }
+
+        const issue = issuesToProcess[i];
+        logger.log('Orchestrator', 'info', `Processing issue ${i + 1}/${issuesToProcess.length}: ${issue.key}`);
+
+        try {
+          const result = await fixer.fixIssue(issue);
+          results.push(result);
+        } catch (err) {
+          logger.log('Orchestrator', 'error', `Fixer failed on ${issue.key}: ${err.message}`);
+          if (err.message.includes('quota') || err.message.includes('rate limit') || err.message.includes('429')) {
+            logger.log('Orchestrator', 'error', 'Quota error detected during fix. Stopping cleanly.');
+            exitReason = 'Stopped cleanly on quota error during fix';
+            break;
+          }
+          results.push({ success: false, issueKey: issue.key, error: err.message, attempts: 2, elapsed: 0 });
+        }
+
+        // Quota-aware pacing: wait at least PACING_MS between issues (default 1800000ms / 30 minutes, or short for tests)
+        if (i < issuesToProcess.length - 1) {
+          logger.log('Orchestrator', 'info', 'Quota-aware pacing: waiting between issues...');
+          const pacingMs = parseInt(process.env.PACING_MS || '1800000', 10);
+          await new Promise(resolve => setTimeout(resolve, pacingMs));
+        }
+      }
+
+      try {
+        await reporter.generateReport(results);
+        logger.log('Orchestrator', 'info', 'Morning report generated successfully.');
+      } catch (err) {
+        logger.log('Orchestrator', 'error', `Reporter failed: ${err.message}`);
+      }
+
+      if (Date.now() - startTime >= maxRunTimeMs) {
+        exitReason = 'RUN_HOURS elapsed';
         break;
       }
-      results.push({ success: false, issueKey: issue.key, error: err.message });
-    }
 
-    // Pacing: at most one task every 3 minutes (180000ms), except after the last item
-    if (i < issuesToProcess.length - 1) {
-      logger.log('Orchestrator', 'info', 'Pacing: waiting 3 minutes before next task...');
-      // In dry-run or test environments, allow shortening via PACING_MS env var
-      const pacingMs = parseInt(process.env.PACING_MS || '180000', 10);
-      await new Promise(resolve => setTimeout(resolve, pacingMs));
+      logger.log('Orchestrator', 'info', 'Cycle complete. Re-scanning in 5 minutes...');
+      await new Promise(resolve => setTimeout(resolve, 300000));
     }
-  }
-
-  try {
-    const reportPath = reporter.generateReport(results);
-    logger.log('Orchestrator', 'info', `Morning report generated at ${reportPath}`);
   } catch (err) {
-    logger.log('Orchestrator', 'error', `Reporter failed: ${err.message}`);
+    exitReason = `Abrupt exit due to error: ${err.message}`;
+    logger.log('Orchestrator', 'error', exitReason);
+  } finally {
+    logger.log('Orchestrator', 'info', `FINAL EXIT REASON: ${exitReason}`);
   }
-
-  logger.log('Orchestrator', 'info', 'Night Shift run complete.');
 }
 
 main().catch(err => {
