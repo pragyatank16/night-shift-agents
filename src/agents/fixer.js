@@ -3,7 +3,8 @@
  * then runs the tests and checks the result.
  */
 import { execSync, execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { agent, runAgent, tool } from '@future-agi/omega-core';
 import { FileMemoryStore, createMemoryRecord } from '@future-agi/omega-memory';
@@ -107,6 +108,26 @@ export class FixerAgent {
         }
       }
 
+      // Extract target file path from component or issue
+      let filePath = null;
+      if (issue.component) {
+        // e.g. "night-shift-agents:src/sample/math.js" or "src/sample/math.js"
+        const parts = issue.component.split(':');
+        filePath = parts[parts.length - 1];
+      }
+      if (!filePath || !existsSync(filePath)) {
+        // fallback to search or default sample/math.js
+        filePath = 'src/sample/math.js';
+      }
+
+      const getFileHash = (p) => {
+        if (!existsSync(p)) return '';
+        const content = readFileSync(p);
+        return createHash('sha256').update(content).digest('hex');
+      };
+
+      const initialHash = getFileHash(filePath);
+
       // Run tests to check result using execFileSync with process.execPath and shell: false
       this.logger.log('Fixer', 'info', 'Running test suite to verify changes...');
       const testResult = execFileSync(process.execPath, ['--test', 'src/**/*.test.js'], {
@@ -116,10 +137,17 @@ export class FixerAgent {
         env: safeEnv
       });
 
+      const finalHash = getFileHash(filePath);
       const elapsed = Date.now() - startTime;
+
+      if (initialHash === finalHash) {
+        this.logger.log('Fixer', 'info', `Issue ${issue.key}: tests pass but file ${filePath} did not change.`);
+        return { success: true, issueKey: issue.key, output, testResult, attempts, elapsed, status: 'already-fixed, no change' };
+      }
+
       this.logger.log('Fixer', 'info', `Issue ${issue.key} fixed and verified in ${elapsed}ms after ${attempts} attempts.`, { testOutput: testResult.slice(0, 500) });
 
-      return { success: true, issueKey: issue.key, output, testResult, attempts, elapsed };
+      return { success: true, issueKey: issue.key, output, testResult, attempts, elapsed, status: 'fixed' };
     } catch (err) {
       const elapsed = 0;
       this.logger.log('Fixer', 'error', `Failed to fix issue ${issue.key}: ${err.message}`, { stderr: err.stderr });

@@ -3,7 +3,7 @@
  * Runs Scanner, Fixer, and Reporter continuously for RUN_HOURS (default 6),
  * handling network transients, pacing, and re-scanning.
  */
-import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 // load .env manually if present
 try {
@@ -112,31 +112,107 @@ async function main() {
       const results = [];
       const MAX_ISSUES = parseInt(process.env.MAX_ISSUES || '5', 10);
       const issuesToProcess = issues.slice(0, MAX_ISSUES);
+      const totalIssues = issuesToProcess.length;
 
-      for (let i = 0; i < issuesToProcess.length; i++) {
+      // State management for resume logic
+      const statePath = join('runs', 'night-shift-state.json');
+      let state = {
+        completedIssues: [],
+        inProgressKey: null,
+        attemptCounts: {},
+        results: {}
+      };
+
+      try {
+        if (readFileSync(statePath, 'utf8')) {
+          state = JSON.parse(readFileSync(statePath, 'utf8'));
+        }
+      } catch {}
+
+      const completedSet = new Set(state.completedIssues || []);
+      let skippedCount = 0;
+
+      // Filter issues: skip completed keys
+      let filteredIssues = [];
+      let inProgressIssue = null;
+
+      for (const issue of issuesToProcess) {
+        if (completedSet.has(issue.key)) {
+          skippedCount++;
+        } else if (state.inProgressKey === issue.key) {
+          inProgressIssue = issue;
+        } else {
+          filteredIssues.push(issue);
+        }
+      }
+
+      if (inProgressIssue) {
+        filteredIssues.unshift(inProgressIssue);
+      }
+
+      const resumeKey = inProgressIssue ? inProgressIssue.key : (filteredIssues[0] ? filteredIssues[0].key : 'none');
+      logger.log('Orchestrator', 'info', `Resuming: skipping ${skippedCount} completed issues, continuing with <${resumeKey}>`);
+
+      const saveState = (currentState) => {
+        try {
+          mkdirSync('runs', { recursive: true });
+          const tmpPath = `${statePath}.tmp`;
+          writeFileSync(tmpPath, JSON.stringify(currentState, null, 2), 'utf8');
+          renameSync(tmpPath, statePath);
+        } catch (err) {
+          logger.log('Orchestrator', 'error', `Failed to save state atomically: ${err.message}`);
+        }
+      };
+
+      // Populate results with any previously completed results
+      for (const key of state.completedIssues) {
+        if (state.results && state.results[key]) {
+          results.push(state.results[key]);
+        }
+      }
+
+      for (let i = 0; i < filteredIssues.length; i++) {
         if (Date.now() - startTime >= maxRunTimeMs) {
           exitReason = 'RUN_HOURS elapsed';
           break;
         }
 
-        const issue = issuesToProcess[i];
-        logger.log('Orchestrator', 'info', `Processing issue ${i + 1}/${issuesToProcess.length}: ${issue.key}`);
+        const issue = filteredIssues[i];
+        // Calculate real progress index (e.g. completedCount + 1 / totalIssues)
+        const realIndex = state.completedIssues.length + 1;
+        logger.log('Orchestrator', 'info', `Processing issue ${realIndex}/${totalIssues}: ${issue.key}`);
+
+        // Mark in progress
+        state.inProgressKey = issue.key;
+        saveState(state);
 
         try {
           const result = await fixer.fixIssue(issue);
           results.push(result);
+          state.completedIssues.push(issue.key);
+          state.attemptCounts[issue.key] = result.attempts || 1;
+          state.results[issue.key] = result;
+          state.inProgressKey = null;
+          saveState(state);
         } catch (err) {
           logger.log('Orchestrator', 'error', `Fixer failed on ${issue.key}: ${err.message}`);
           if (err.message.includes('quota') || err.message.includes('rate limit') || err.message.includes('429')) {
             logger.log('Orchestrator', 'error', 'Quota error detected during fix. Stopping cleanly.');
             exitReason = 'Stopped cleanly on quota error during fix';
+            saveState(state);
             break;
           }
-          results.push({ success: false, issueKey: issue.key, error: err.message, attempts: 2, elapsed: 0 });
+          const failResult = { success: false, issueKey: issue.key, error: err.message, attempts: 2, elapsed: 0, status: 'failed' };
+          results.push(failResult);
+          state.completedIssues.push(issue.key);
+          state.attemptCounts[issue.key] = 2;
+          state.results[issue.key] = failResult;
+          state.inProgressKey = null;
+          saveState(state);
         }
 
         // Quota-aware pacing: wait at least PACING_MS between issues (default 1800000ms / 30 minutes, or short for tests)
-        if (i < issuesToProcess.length - 1) {
+        if (i < filteredIssues.length - 1) {
           logger.log('Orchestrator', 'info', 'Quota-aware pacing: waiting between issues...');
           const pacingMs = parseInt(process.env.PACING_MS || '1800000', 10);
           await new Promise(resolve => setTimeout(resolve, pacingMs));
