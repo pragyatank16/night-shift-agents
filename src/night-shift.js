@@ -52,6 +52,37 @@ async function main() {
   const maxRunTimeMs = runHours * 3600 * 1000;
   let exitReason = 'Completed normal execution time or finished pending issues';
 
+  const handleExit = (reason) => {
+    const timestamp = new Date().toISOString();
+    const finalMsg = `[${timestamp}] [ORCHESTRATOR] [INFO] Exit reason: ${reason}`;
+    console.log(finalMsg);
+    try {
+      mkdirSync('runs', { recursive: true });
+      const dateStr = new Date().toISOString().split('T')[0];
+      writeFileSync(join('runs', `night-shift-${dateStr}.log`), finalMsg + '\n', { flag: 'a', encoding: 'utf8' });
+    } catch {}
+  };
+
+  process.on('SIGINT', () => {
+    handleExit('SIGINT received');
+    process.exit(0);
+  });
+
+  process.on('SIGTERM', () => {
+    handleExit('SIGTERM received');
+    process.exit(0);
+  });
+
+  process.on('uncaughtException', (err) => {
+    handleExit(`uncaughtException: ${err.message}`);
+    process.exit(1);
+  });
+
+  process.on('unhandledRejection', (reason) => {
+    handleExit(`unhandledRejection: ${reason}`);
+    process.exit(1);
+  });
+
   try {
     while (Date.now() - startTime < maxRunTimeMs) {
       let issues = [];

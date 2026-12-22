@@ -10,7 +10,7 @@ export function subtract(a, b) {
   const result = a - b;
   return result;
 }
-export function is_valid_issue_key(key) {
+export function isValidIssueKey(key) {
   if (!key || typeof key !== 'string') return false;
   return /^[a-z0-9_-]+$/i.test(key);
 }

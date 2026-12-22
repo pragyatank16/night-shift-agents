@@ -43,5 +43,185 @@
     "severity": "MINOR",
     "type": "CODE_SMELL",
     "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-101",
+    "rule": "javascript:S1481",
+    "message": "Remove the unused local variable 'unused'.",
+    "component": "night-shift-agents:fixtures/sample-code/sq101.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-102",
+    "rule": "javascript:S1075",
+    "message": "Refactor this hardcoded magic number into a constant.",
+    "component": "night-shift-agents:fixtures/sample-code/sq102.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-103",
+    "rule": "javascript:S121",
+    "message": "Add a default case to this switch statement.",
+    "component": "night-shift-agents:fixtures/sample-code/sq103.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-104",
+    "rule": "javascript:S107",
+    "message": "Reduce the number of parameters from 6 to at most 4.",
+    "component": "night-shift-agents:fixtures/sample-code/sq104.js",
+    "severity": "MAJOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-105",
+    "rule": "javascript:S4144",
+    "message": "Update this function so that its implementation is not identical to 'dupCodeA'.",
+    "component": "night-shift-agents:fixtures/sample-code/sq105.js",
+    "severity": "MAJOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-106",
+    "rule": "javascript:S119",
+    "message": "Use '===' instead of '=='.",
+    "component": "night-shift-agents:fixtures/sample-code/sq106.js",
+    "severity": "CRITICAL",
+    "type": "BUG",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-107",
+    "rule": "javascript:S117",
+    "message": "Rename variable 'X_Y' to match camelCase regex.",
+    "component": "night-shift-agents:fixtures/sample-code/sq107.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-108",
+    "rule": "javascript:S1066",
+    "message": "Merge this if statement with the enclosing one.",
+    "component": "night-shift-agents:fixtures/sample-code/sq108.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-109",
+    "rule": "javascript:S1145",
+    "message": "Remove this redundant boolean literal condition.",
+    "component": "night-shift-agents:fixtures/sample-code/sq109.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-110",
+    "rule": "javascript:S1186",
+    "message": "Add a nested comment or implementation to this empty block.",
+    "component": "night-shift-agents:fixtures/sample-code/sq110.js",
+    "severity": "MAJOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-111",
+    "rule": "javascript:S1141",
+    "message": "Remove this unreachable code after return.",
+    "component": "night-shift-agents:fixtures/sample-code/sq111.js",
+    "severity": "MAJOR",
+    "type": "BUG",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-112",
+    "rule": "javascript:S6369",
+    "message": "Use array join instead of string concatenation in a loop.",
+    "component": "night-shift-agents:fixtures/sample-code/sq112.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-113",
+    "rule": "javascript:S3523",
+    "message": "Use 'let' or 'const' instead of 'var'.",
+    "component": "night-shift-agents:fixtures/sample-code/sq113.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-114",
+    "rule": "javascript:S106",
+    "message": "Remove this unauthorized console.log statement.",
+    "component": "night-shift-agents:fixtures/sample-code/sq114.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-115",
+    "rule": "javascript:S107",
+    "message": "Reduce the number of parameters from 8 to at most 4.",
+    "component": "night-shift-agents:fixtures/sample-code/sq115.js",
+    "severity": "MAJOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-116",
+    "rule": "javascript:S2234",
+    "message": "Review parameters and bitwise operators order.",
+    "component": "night-shift-agents:fixtures/sample-code/sq116.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-117",
+    "rule": "javascript:S1142",
+    "message": "Refactor error catch block to handle specific exceptions.",
+    "component": "night-shift-agents:fixtures/sample-code/sq117.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-118",
+    "rule": "javascript:S1117",
+    "message": "Rename 'x_local' which shadows an outer parameter/variable.",
+    "component": "night-shift-agents:fixtures/sample-code/sq118.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-119",
+    "rule": "javascript:S1527",
+    "message": "Do not use 'eval()'.",
+    "component": "night-shift-agents:fixtures/sample-code/sq119.js",
+    "severity": "BLOCKER",
+    "type": "VULNERABILITY",
+    "status": "OPEN"
+  },
+  {
+    "key": "SQ-FIX-120",
+    "rule": "javascript:S2589",
+    "message": "Provide a radix parameter to parseInt().",
+    "component": "night-shift-agents:fixtures/sample-code/sq120.js",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "status": "OPEN"
   }
 ]

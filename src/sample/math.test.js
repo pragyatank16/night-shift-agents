@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { add, subtract, is_valid_issue_key } from './math.js';
+import { add, subtract, isValidIssueKey } from './math.js';
 
 test('add function adds two numbers correctly', () => {
   assert.strictEqual(add(2, 3), 5);
@@ -13,10 +13,10 @@ test('subtract function subtracts two numbers correctly', () => {
 });
 
 test('isValidIssueKey validates keys correctly', () => {
-  assert.strictEqual(is_valid_issue_key('PRJ-123'), true);
-  assert.strictEqual(is_valid_issue_key('prg_456'), true);
-  assert.strictEqual(is_valid_issue_key('MixedCase123'), true);
-  assert.strictEqual(is_valid_issue_key(''), false);
-  assert.strictEqual(is_valid_issue_key(null), false);
-  assert.strictEqual(is_valid_issue_key(123), false);
+  assert.strictEqual(isValidIssueKey('PRJ-123'), true);
+  assert.strictEqual(isValidIssueKey('prg_456'), true);
+  assert.strictEqual(isValidIssueKey('MixedCase123'), true);
+  assert.strictEqual(isValidIssueKey(''), false);
+  assert.strictEqual(isValidIssueKey(null), false);
+  assert.strictEqual(isValidIssueKey(123), false);
 });
