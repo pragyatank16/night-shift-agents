@@ -1,0 +1,330 @@
+[2026-12-22T13:18:43.905Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T13:18:43.907Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T13:18:43.908Z] [SCANNER] [INFO] Fixture mode active or token missing. Loading sample issues from fixtures/issues.json. 
+[2026-12-22T13:18:43.910Z] [SCANNER] [INFO] Loaded 5 issues from fixture file. 
+[2026-12-22T13:18:43.911Z] [ORCHESTRATOR] [INFO] Found 5 issues to process. 
+[2026-12-22T13:18:43.912Z] [ORCHESTRATOR] [INFO] Processing issue 1/5: SQ-FIX-001 
+[2026-12-22T13:18:43.913Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-001: Rename this variable to match regular expression. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T13:18:43.913Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-001... 
+[2026-12-22T13:20:43.933Z] [FIXER] [WARN] Tirion execution failed (attempt 1/3): spawnSync C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe ETIMEDOUT 
+[2026-12-22T13:21:37.221Z] [FIXER] [WARN] Tirion execution failed (attempt 2/3): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-001
+Rule: javascript:S117
+Message: Rename this variable to match regular expression.
+Component: night-shift-agents:src/sample/math.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_b781c5a9729d2052
+tool: read_slice, src/sample/math.js
+tool: grep, result
+tool: apply_patch, src/sample/math.js
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+tool: shell, node --version
+tool: shell, node --version, failed: exit 1
+tool: shell, & "node" --version
+tool: shell, & "node" --version, failed: exit 1
+tool: glob, **/*test*
+tool: read_slice, src/sample/math.test.js
+tool: git_status
+tool: git_status, failed: unknown tool: git_status
+tool: shell, git status
+tool: shell, git status, failed: exit 1
+tool: read_slice, package.json
+tool: shell, & "C:\Program Files\nodejs\node.exe" --test src/**/*.test.js
+tool: shell, & "C:\Program Files\nodejs\node.exe" --test src/sample/math.test.js
+tirion: incomplete after 46s, 14 tool calls, 6 failed, 3 files, gemini-3.5-flash-lite, 186,938 input and 660 output tokens, $0.02, session sess_b781c5a9729d2052
+warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: npm test` still fails, continue it in the session with `tirion --resume sess_b781c5a9729d2052`
+ 
+[2026-12-22T13:34:27.380Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T13:34:56.424Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T13:43:50.100Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T13:47:04.670Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T13:47:04.674Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T13:47:04.676Z] [ORCHESTRATOR] [ERROR] Scanner failed: Refusing to store a memory record the read path would reject (scope must be a string; tags must be an array; importance must be a number; the record does not survive a JSON round trip). A record accepted on write and dropped on load is silent data loss. 
+[2026-12-22T13:51:40.813Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T13:51:40.817Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T13:51:40.819Z] [ORCHESTRATOR] [ERROR] Scanner failed: Refusing to store a memory record the read path would reject (scope must be a memory scope (got "night-shift"); the record does not survive a JSON round trip). A record accepted on write and dropped on load is silent data loss. 
+[2026-12-22T13:58:05.129Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T13:58:05.134Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T13:58:05.136Z] [ORCHESTRATOR] [ERROR] Scanner failed: Refusing to store a memory record the read path would reject (scope must be a memory scope (got "project"); the record does not survive a JSON round trip). A record accepted on write and dropped on load is silent data loss. 
+[2026-12-22T14:02:57.580Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T14:02:57.584Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T14:02:57.586Z] [ORCHESTRATOR] [ERROR] Scanner failed: Refusing to store a memory record the read path would reject (a session-scoped record must carry sessionId). A record accepted on write and dropped on load is silent data loss. 
+[2026-12-22T14:09:49.470Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T14:09:49.475Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T14:09:49.477Z] [ORCHESTRATOR] [ERROR] Scanner failed: this.memoryStore.save is not a function 
+[2026-12-22T14:26:48.108Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T14:26:48.113Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T14:26:48.210Z] [ORCHESTRATOR] [ERROR] Scanner failed: EPERM: operation not permitted, symlink 'omega-memory-dispatch-v1-96180b3abd4bf3b2-23932-122e3773-6fe2-4c8c-a899-0b201080e6bd' -> 'C:\Users\hp\Documents\night-shift-agents\runs\scanner-memory.json.selection-dispatch.lock' 
+[2026-12-22T15:05:05.372Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T15:05:05.376Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T15:05:05.497Z] [SCANNER] [INFO] Fixture mode active or token missing. Loading sample issues from fixtures/issues.json. 
+[2026-12-22T15:05:05.498Z] [SCANNER] [INFO] Loaded 5 issues from fixture file. 
+[2026-12-22T15:05:05.499Z] [ORCHESTRATOR] [INFO] Found 5 issues to process. 
+[2026-12-22T15:05:05.500Z] [ORCHESTRATOR] [INFO] Processing issue 1/5: SQ-FIX-001 
+[2026-12-22T15:05:05.500Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-001: Rename this variable to match regular expression. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T15:05:05.522Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-001... 
+[2026-12-22T15:05:33.077Z] [FIXER] [INFO] Tirion completed successfully for issue SQ-FIX-001 {"attempt":1}
+[2026-12-22T15:05:33.078Z] [FIXER] [INFO] Running test suite to verify changes... 
+[2026-12-22T15:05:33.190Z] [FIXER] [INFO] Issue SQ-FIX-001 fixed and verified in 27668ms after 1 attempts. {"testOutput":"✔ add function adds two numbers correctly (0.5104ms)\n✔ subtract function subtracts two numbers correctly (0.0692ms)\n✔ isValidIssueKey validates keys correctly (0.231ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 62.5237\n"}
+[2026-12-22T15:05:33.191Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-22T15:35:33.203Z] [ORCHESTRATOR] [INFO] Processing issue 2/5: SQ-FIX-002 
+[2026-12-22T15:35:33.209Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-002: Fix indentation. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T15:35:33.338Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-002... 
+[2026-12-22T15:37:18.400Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-002
+Rule: javascript:S118
+Message: Fix indentation.
+Component: night-shift-agents:src/sample/math.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_a9d15158cfdd286e
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 1m 43s, no tool calls, gemini-3.5-flash-lite, session sess_a9d15158cfdd286e
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 73s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_a9d15158cfdd286e`
+ 
+[2026-12-22T15:39:09.001Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-002
+Rule: javascript:S118
+Message: Fix indentation.
+Component: night-shift-agents:src/sample/math.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_1150993567fc6f04
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 1m 43s, no tool calls, gemini-3.5-flash-lite, session sess_1150993567fc6f04
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 73s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_1150993567fc6f04`
+ 
+[2026-12-22T15:39:09.003Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-22T16:09:09.014Z] [ORCHESTRATOR] [INFO] Processing issue 3/5: SQ-FIX-003 
+[2026-12-22T16:09:09.018Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-003: Use strict equality operator. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T16:09:09.041Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-003... 
+[2026-12-22T16:10:42.226Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-003
+Rule: javascript:S119
+Message: Use strict equality operator.
+Component: night-shift-agents:src/sample/math.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_7b229c7a421d7843
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 1m 31s, no tool calls, gemini-3.5-flash-lite, session sess_7b229c7a421d7843
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 6 reconnect attempts over 61s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_7b229c7a421d7843`
+ 
+[2026-12-22T16:12:30.132Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-003
+Rule: javascript:S119
+Message: Use strict equality operator.
+Component: night-shift-agents:src/sample/math.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_983f3fce17163588
+tirion: provider retry 1, connection lost, retrying in 1s
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 1m 41s, no tool calls, gemini-3.5-flash-lite, session sess_983f3fce17163588
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 71s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_983f3fce17163588`
+ 
+[2026-12-22T16:12:30.133Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-22T19:21:24.796Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T19:21:24.801Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T19:21:24.916Z] [SCANNER] [INFO] Fixture mode active or token missing. Loading sample issues from fixtures/issues.json. 
+[2026-12-22T19:21:24.918Z] [SCANNER] [INFO] Loaded 5 issues from fixture file. 
+[2026-12-22T19:21:24.919Z] [ORCHESTRATOR] [INFO] Found 5 issues to process. 
+[2026-12-22T19:21:24.919Z] [ORCHESTRATOR] [INFO] Processing issue 1/5: SQ-FIX-001 
+[2026-12-22T19:21:24.920Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-001: Rename this variable to match regular expression. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T19:21:24.938Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-001... 
+[2026-12-22T19:22:10.221Z] [FIXER] [INFO] Tirion completed successfully for issue SQ-FIX-001 {"attempt":1}
+[2026-12-22T19:22:10.222Z] [FIXER] [INFO] Running test suite to verify changes... 
+[2026-12-22T19:22:10.337Z] [FIXER] [INFO] Issue SQ-FIX-001 fixed and verified in 45398ms after 1 attempts. {"testOutput":"✔ add function adds two numbers correctly (0.4948ms)\n✔ subtract function subtracts two numbers correctly (0.0714ms)\n✔ isValidIssueKey validates keys correctly (0.21ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 63.9251\n"}
+[2026-12-22T19:22:10.337Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-22T19:24:10.345Z] [ORCHESTRATOR] [INFO] Processing issue 2/5: SQ-FIX-002 
+[2026-12-22T19:24:10.347Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-002: Fix indentation. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T19:24:10.472Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-002... 
+[2026-12-22T19:24:45.648Z] [FIXER] [INFO] Tirion completed successfully for issue SQ-FIX-002 {"attempt":1}
+[2026-12-22T19:24:45.649Z] [FIXER] [INFO] Running test suite to verify changes... 
+[2026-12-22T19:24:45.769Z] [FIXER] [INFO] Issue SQ-FIX-002 fixed and verified in 35296ms after 1 attempts. {"testOutput":"✔ add function adds two numbers correctly (0.495ms)\n✔ subtract function subtracts two numbers correctly (0.0693ms)\n✔ isValidIssueKey validates keys correctly (0.207ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 67.2968\n"}
+[2026-12-22T19:24:45.770Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-22T19:26:45.778Z] [ORCHESTRATOR] [INFO] Processing issue 3/5: SQ-FIX-003 
+[2026-12-22T19:26:45.780Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-003: Use strict equality operator. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T19:26:45.801Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-003... 
+[2026-12-22T20:04:31.322Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T20:04:31.332Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T20:04:31.548Z] [SCANNER] [INFO] Fixture mode active or token missing. Loading sample issues from fixtures/issues.json. 
+[2026-12-22T20:04:31.551Z] [SCANNER] [INFO] Loaded 25 issues from fixture file. 
+[2026-12-22T20:04:31.552Z] [ORCHESTRATOR] [INFO] Found 25 issues to process. 
+[2026-12-22T20:04:31.553Z] [ORCHESTRATOR] [INFO] Processing issue 1/5: SQ-FIX-001 
+[2026-12-22T20:04:31.555Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-001: Rename this variable to match regular expression. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T20:04:31.586Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-001... 
+[2026-12-22T20:05:01.256Z] [FIXER] [INFO] Tirion completed successfully for issue SQ-FIX-001 {"attempt":1}
+[2026-12-22T20:05:01.257Z] [FIXER] [INFO] Running test suite to verify changes... 
+[2026-12-22T20:05:01.380Z] [FIXER] [INFO] Issue SQ-FIX-001 fixed and verified in 29793ms after 1 attempts. {"testOutput":"✔ add function adds two numbers correctly (0.4829ms)\n✔ subtract function subtracts two numbers correctly (0.0686ms)\n✔ isValidIssueKey validates keys correctly (0.2947ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 67.8905\n"}
+[2026-12-22T20:05:01.381Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-22T20:06:01.398Z] [ORCHESTRATOR] [INFO] Processing issue 2/5: SQ-FIX-002 
+[2026-12-22T20:06:01.400Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-002: Fix indentation. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T20:06:01.519Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-002... 
+[2026-12-22T20:06:44.113Z] [FIXER] [INFO] Tirion completed successfully for issue SQ-FIX-002 {"attempt":1}
+[2026-12-22T20:06:44.114Z] [FIXER] [INFO] Running test suite to verify changes... 
+[2026-12-22T20:06:44.229Z] [FIXER] [INFO] Issue SQ-FIX-002 fixed and verified in 42710ms after 1 attempts. {"testOutput":"✔ add function adds two numbers correctly (0.5571ms)\n✔ subtract function subtracts two numbers correctly (0.0853ms)\n✔ isValidIssueKey validates keys correctly (0.2191ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 64.8831\n"}
+[2026-12-22T20:06:44.230Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-22T20:06:51.364Z] [ORCHESTRATOR] [INFO] Exit reason: SIGINT received
+[2026-12-22T20:07:09.272Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T20:07:09.276Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T20:07:09.392Z] [SCANNER] [INFO] Fixture mode active or token missing. Loading sample issues from fixtures/issues.json. 
+[2026-12-22T20:07:09.394Z] [SCANNER] [INFO] Loaded 25 issues from fixture file. 
+[2026-12-22T20:07:09.395Z] [ORCHESTRATOR] [INFO] Found 25 issues to process. 
+[2026-12-22T20:07:09.395Z] [ORCHESTRATOR] [INFO] Processing issue 1/5: SQ-FIX-001 
+[2026-12-22T20:07:09.396Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-001: Rename this variable to match regular expression. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T20:07:09.413Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-001... 
+[2026-12-22T20:07:47.353Z] [FIXER] [INFO] Tirion completed successfully for issue SQ-FIX-001 {"attempt":1}
+[2026-12-22T20:07:47.354Z] [FIXER] [INFO] Running test suite to verify changes... 
+[2026-12-22T20:07:47.478Z] [FIXER] [INFO] Issue SQ-FIX-001 fixed and verified in 38064ms after 1 attempts. {"testOutput":"✔ add function adds two numbers correctly (0.8004ms)\n✔ subtract function subtracts two numbers correctly (0.0923ms)\n✔ isValidIssueKey validates keys correctly (0.2387ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 68.2423\n"}
+[2026-12-22T20:07:47.479Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-22T20:08:04.651Z] [ORCHESTRATOR] [INFO] Exit reason: SIGINT received
+[2026-12-22T20:22:58.602Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T20:22:58.607Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T20:22:58.723Z] [SCANNER] [INFO] Fixture mode active or token missing. Loading sample issues from fixtures/issues.json. 
+[2026-12-22T20:22:58.724Z] [SCANNER] [INFO] Loaded 25 issues from fixture file. 
+[2026-12-22T20:22:58.725Z] [ORCHESTRATOR] [INFO] Found 25 issues to process. 
+[2026-12-22T20:22:58.726Z] [ORCHESTRATOR] [INFO] Resuming: skipping 0 completed issues, continuing with <SQ-FIX-001> 
+[2026-12-22T20:22:58.727Z] [ORCHESTRATOR] [INFO] Processing issue 1/25: SQ-FIX-001 
+[2026-12-22T20:22:58.729Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-001: Rename this variable to match regular expression. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T20:22:58.747Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-001... 
+[2026-12-22T20:24:12.746Z] [FIXER] [INFO] Tirion completed successfully for issue SQ-FIX-001 {"attempt":1}
+[2026-12-22T20:24:12.748Z] [FIXER] [INFO] Running test suite to verify changes... 
+[2026-12-22T20:24:12.883Z] [FIXER] [INFO] Issue SQ-FIX-001: tests pass but file src/sample/math.js did not change. 
+[2026-12-22T20:24:12.886Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-22T20:25:12.905Z] [ORCHESTRATOR] [INFO] Processing issue 2/25: SQ-FIX-002 
+[2026-12-22T20:25:12.911Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-002: Fix indentation. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T20:25:13.027Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-002... 
+[2026-12-22T20:25:38.398Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-002
+Rule: javascript:S118
+Message: Fix indentation.
+Component: night-shift-agents:src/sample/math.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_a43a4d02f67287cb
+tool: read_slice, src/sample/math.js
+tool: shell, C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+tool: shell, C:\Program Files\nodejs\node.exe --test src/**/*.test.js, failed: exit 1
+tool: shell, & "C:\Program Files\nodejs\node.exe" --test src/**/*.test.js
+tool: read_slice, src/sample/math.test.js
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: apply_patch, src/sample/math.js
+tool: read_slice, src/sample/math.js
+tool: read_tool_output, call_623007195920426192
+tool: apply_patch, src/sample/math.js
+tool: shell, & "C:\Program Files\nodejs\node.exe" --test src/**/*.test.js
+
+warning: interrupted; stopping after the current step, and retained background work keeps running until it settles; press ctrl+c again to exit now, keeping only the last committed session state (external child processes may continue)
+tirion: cancelled after 23s, 9 tool calls, 1 running, 2 files, gemini-3.5-flash-lite, 108,665 input and 703 output tokens, $0.01, session sess_a43a4d02f67287cb
+error: interrupted by termination signal (SIGINT)
+  next: continue it in the session with `tirion --resume sess_a43a4d02f67287cb`
+ 
+[2026-12-22T20:25:38.400Z] [ORCHESTRATOR] [INFO] Exit reason: SIGINT received
+[2026-12-22T20:25:57.365Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T20:25:57.369Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T20:25:57.488Z] [SCANNER] [INFO] Fixture mode active or token missing. Loading sample issues from fixtures/issues.json. 
+[2026-12-22T20:25:57.490Z] [SCANNER] [INFO] Loaded 25 issues from fixture file. 
+[2026-12-22T20:25:57.490Z] [ORCHESTRATOR] [INFO] Found 25 issues to process. 
+[2026-12-22T20:25:57.491Z] [ORCHESTRATOR] [INFO] Resuming: skipping 0 completed issues, continuing with <SQ-FIX-001> 
+[2026-12-22T20:25:57.492Z] [ORCHESTRATOR] [INFO] Processing issue 1/25: SQ-FIX-001 
+[2026-12-22T20:25:57.494Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-001: Rename this variable to match regular expression. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T20:25:57.512Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-001... 
+[2026-12-22T20:26:33.903Z] [FIXER] [INFO] Tirion completed successfully for issue SQ-FIX-001 {"attempt":1}
+[2026-12-22T20:26:33.905Z] [FIXER] [INFO] Running test suite to verify changes... 
+[2026-12-22T20:26:34.086Z] [FIXER] [INFO] Issue SQ-FIX-001: tests pass but file src/sample/math.js did not change. 
+[2026-12-22T20:26:34.088Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-22T20:27:34.103Z] [ORCHESTRATOR] [INFO] Processing issue 2/25: SQ-FIX-002 
+[2026-12-22T20:27:34.112Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-002: Fix indentation. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T20:27:34.311Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-002... 
+[2026-12-22T20:28:06.064Z] [FIXER] [INFO] Tirion completed successfully for issue SQ-FIX-002 {"attempt":1}
+[2026-12-22T20:28:06.065Z] [FIXER] [INFO] Running test suite to verify changes... 
+[2026-12-22T20:28:06.197Z] [FIXER] [INFO] Issue SQ-FIX-002: tests pass but file src/sample/math.js did not change. 
+[2026-12-22T20:28:06.200Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-22T20:29:06.210Z] [ORCHESTRATOR] [INFO] Processing issue 3/25: SQ-FIX-003 
+[2026-12-22T20:29:06.218Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-003: Use strict equality operator. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T20:29:06.257Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-003... 
+[2026-12-22T20:29:55.622Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-003
+Rule: javascript:S119
+Message: Use strict equality operator.
+Component: night-shift-agents:src/sample/math.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_40ed46e41dced2ac
+tool: read_slice, src/sample/math.js
+tool: grep, ==
+tool: read_slice, src/sample/math.js
+tool: grep, ===
+tool: glob, *
+tool: read_slice, src/sample/math.test.js
+tool: apply_patch, src/sample/math.js
+tool: apply_patch, src/sample/math.js, failed: search text was not found
+tool: read_slice, src/sample/math.js
+tool: grep, !=
+tool: grep, !==
+tool: grep, typeof
+
+warning: interrupted; stopping after the current step, and retained background work keeps running until it settles; press ctrl+c again to exit now, keeping only the last committed session state (external child processes may continue)
+tirion: cancelled after 46s, 11 tool calls, 1 failed, 2 files, gemini-3.5-flash-lite, 129,468 input and 326 output tokens, $0.02, session sess_40ed46e41dced2ac
+error: interrupted by termination signal (SIGINT)
+  next: continue it in the session with `tirion --resume sess_40ed46e41dced2ac`
+ 
+[2026-12-22T20:29:55.623Z] [ORCHESTRATOR] [INFO] Exit reason: SIGINT received
+[2026-12-22T20:31:47.474Z] [ORCHESTRATOR] [INFO] Starting Night Shift agent run... 
+[2026-12-22T20:31:47.479Z] [SCANNER] [INFO] Scanning open SonarQube issues... 
+[2026-12-22T20:31:47.597Z] [SCANNER] [INFO] Fixture mode active or token missing. Loading sample issues from fixtures/issues.json. 
+[2026-12-22T20:31:47.598Z] [SCANNER] [INFO] Loaded 25 issues from fixture file. 
+[2026-12-22T20:31:47.599Z] [ORCHESTRATOR] [INFO] Found 25 issues to process. 
+[2026-12-22T20:31:47.600Z] [ORCHESTRATOR] [INFO] Resuming: skipping 2 completed issues, continuing with <SQ-FIX-003> 
+[2026-12-22T20:31:47.600Z] [ORCHESTRATOR] [INFO] Processing issue 3/25: SQ-FIX-003 
+[2026-12-22T20:31:47.603Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-003: Use strict equality operator. (night-shift-agents:src/sample/math.js) 
+[2026-12-22T20:31:47.620Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-003... 
+[2026-12-22T20:32:03.782Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-003
+Rule: javascript:S119
+Message: Use strict equality operator.
+Component: night-shift-agents:src/sample/math.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_5f39bbe780efb112
+tool: read_slice, src/sample/math.js
+tool: grep, ==
+tool: read_slice, src/sample/math.js
+tool: read_slice, src/sample/math.test.js
+tool: grep, ==
+tool: apply_patch, src/sample/math.js
+tool: shell, C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+warning: interrupted; stopping after the current step, and retained background work keeps running until it settles; press ctrl+c again to exit now, keeping only the last committed session state (external child processes may continue)
+tool: shell, C:\Program Files\nodejs\node.exe --test src/**/*.test.js, cancelled
+tirion: cancelled after 14s, 7 tool calls, 1 cancelled, 2 files, gemini-3.5-flash-lite, 69,028 input and 253 output tokens, $0.01, session sess_5f39bbe780efb112
+error: interrupted by termination signal (SIGINT)
+  next: continue it in the session with `tirion --resume sess_5f39bbe780efb112`
+ 
+[2026-12-22T20:32:03.783Z] [ORCHESTRATOR] [INFO] Exit reason: SIGINT received
