@@ -1,0 +1,484 @@
+[2026-12-23T00:10:26.443Z] [ORCHESTRATOR] [INFO] Processing issue 10/25: SQ-FIX-105 
+[2026-12-23T00:10:26.448Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-105: Update this function so that its implementation is not identical to 'dupCodeA'. (night-shift-agents:fixtures/sample-code/sq105.js) 
+[2026-12-23T00:10:26.463Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-105... 
+[2026-12-23T00:10:30.476Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-105
+Rule: javascript:S4144
+Message: Update this function so that its implementation is not identical to 'dupCodeA'.
+Component: night-shift-agents:fixtures/sample-code/sq105.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_b06e0717597138e0
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_b06e0717597138e0
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 7h49m48.748375189s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_b06e0717597138e0`, or now on another provider's model with `tirion --resume sess_b06e0717597138e0 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T00:10:39.394Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-105
+Rule: javascript:S4144
+Message: Update this function so that its implementation is not identical to 'dupCodeA'.
+Component: night-shift-agents:fixtures/sample-code/sq105.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_0df46303860bbf21
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_0df46303860bbf21
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 7h49m39.878038703s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_0df46303860bbf21`, or now on another provider's model with `tirion --resume sess_0df46303860bbf21 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T00:10:39.397Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T00:25:39.398Z] [ORCHESTRATOR] [INFO] Processing issue 11/25: SQ-FIX-106 
+[2026-12-23T00:25:39.403Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-106: Use '===' instead of '=='. (night-shift-agents:fixtures/sample-code/sq106.js) 
+[2026-12-23T00:25:39.422Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-106... 
+[2026-12-23T00:25:43.096Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-106
+Rule: javascript:S119
+Message: Use '===' instead of '=='.
+Component: night-shift-agents:fixtures/sample-code/sq106.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_8be8c5db7e35aaab
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_8be8c5db7e35aaab
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 7h34m36.050089683s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_8be8c5db7e35aaab`, or now on another provider's model with `tirion --resume sess_8be8c5db7e35aaab --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T00:25:51.849Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-106
+Rule: javascript:S119
+Message: Use '===' instead of '=='.
+Component: night-shift-agents:fixtures/sample-code/sq106.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_2a0b6b2d2d928f84
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_2a0b6b2d2d928f84
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 7h34m27.049657159s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_2a0b6b2d2d928f84`, or now on another provider's model with `tirion --resume sess_2a0b6b2d2d928f84 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T00:25:51.851Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T00:40:51.855Z] [ORCHESTRATOR] [INFO] Processing issue 12/25: SQ-FIX-107 
+[2026-12-23T00:40:51.861Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-107: Rename variable 'X_Y' to match camelCase regex. (night-shift-agents:fixtures/sample-code/sq107.js) 
+[2026-12-23T00:40:51.875Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-107... 
+[2026-12-23T00:40:56.052Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-107
+Rule: javascript:S117
+Message: Rename variable 'X_Y' to match camelCase regex.
+Component: night-shift-agents:fixtures/sample-code/sq107.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_3008cc07cbcaccee
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_3008cc07cbcaccee
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 7h19m23.165157352s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_3008cc07cbcaccee`, or now on another provider's model with `tirion --resume sess_3008cc07cbcaccee --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T00:41:04.215Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-107
+Rule: javascript:S117
+Message: Rename variable 'X_Y' to match camelCase regex.
+Component: night-shift-agents:fixtures/sample-code/sq107.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_0f37a25d0d0cf232
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_0f37a25d0d0cf232
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 7h19m14.741400629s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_0f37a25d0d0cf232`, or now on another provider's model with `tirion --resume sess_0f37a25d0d0cf232 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T00:41:04.218Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T00:56:04.234Z] [ORCHESTRATOR] [INFO] Processing issue 13/25: SQ-FIX-108 
+[2026-12-23T00:56:04.240Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-108: Merge this if statement with the enclosing one. (night-shift-agents:fixtures/sample-code/sq108.js) 
+[2026-12-23T00:56:04.255Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-108... 
+[2026-12-23T00:56:08.054Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-108
+Rule: javascript:S1066
+Message: Merge this if statement with the enclosing one.
+Component: night-shift-agents:fixtures/sample-code/sq108.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_c3ba1f6aff38a67d
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_c3ba1f6aff38a67d
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 7h4m11.037407785s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_c3ba1f6aff38a67d`, or now on another provider's model with `tirion --resume sess_c3ba1f6aff38a67d --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T00:56:16.678Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-108
+Rule: javascript:S1066
+Message: Merge this if statement with the enclosing one.
+Component: night-shift-agents:fixtures/sample-code/sq108.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_fe43011f86cb338a
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_fe43011f86cb338a
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 7h4m2.361673282s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_fe43011f86cb338a`, or now on another provider's model with `tirion --resume sess_fe43011f86cb338a --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T00:56:16.681Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T01:11:16.688Z] [ORCHESTRATOR] [INFO] Processing issue 14/25: SQ-FIX-109 
+[2026-12-23T01:11:16.694Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-109: Remove this redundant boolean literal condition. (night-shift-agents:fixtures/sample-code/sq109.js) 
+[2026-12-23T01:11:16.707Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-109... 
+[2026-12-23T01:11:20.101Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-109
+Rule: javascript:S1145
+Message: Remove this redundant boolean literal condition.
+Component: night-shift-agents:fixtures/sample-code/sq109.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_5d5ed7ebfae06f09
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_5d5ed7ebfae06f09
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h48m58.516853474s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_5d5ed7ebfae06f09`, or now on another provider's model with `tirion --resume sess_5d5ed7ebfae06f09 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T01:11:28.299Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-109
+Rule: javascript:S1145
+Message: Remove this redundant boolean literal condition.
+Component: night-shift-agents:fixtures/sample-code/sq109.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_4c1042b838840122
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_4c1042b838840122
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h48m50.302550343s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_4c1042b838840122`, or now on another provider's model with `tirion --resume sess_4c1042b838840122 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T01:11:28.302Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T01:26:28.310Z] [ORCHESTRATOR] [INFO] Processing issue 15/25: SQ-FIX-110 
+[2026-12-23T01:26:28.316Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-110: Add a nested comment or implementation to this empty block. (night-shift-agents:fixtures/sample-code/sq110.js) 
+[2026-12-23T01:26:28.334Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-110... 
+[2026-12-23T01:26:31.786Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-110
+Rule: javascript:S1186
+Message: Add a nested comment or implementation to this empty block.
+Component: night-shift-agents:fixtures/sample-code/sq110.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_d59c9b28409e9f4f
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_d59c9b28409e9f4f
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h33m46.825538297s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_d59c9b28409e9f4f`, or now on another provider's model with `tirion --resume sess_d59c9b28409e9f4f --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T01:26:40.669Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-110
+Rule: javascript:S1186
+Message: Add a nested comment or implementation to this empty block.
+Component: night-shift-agents:fixtures/sample-code/sq110.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_730f8e81bd6b80dd
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_730f8e81bd6b80dd
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h33m38.509005716s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_730f8e81bd6b80dd`, or now on another provider's model with `tirion --resume sess_730f8e81bd6b80dd --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T01:26:40.671Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T01:41:40.682Z] [ORCHESTRATOR] [INFO] Processing issue 16/25: SQ-FIX-111 
+[2026-12-23T01:41:40.688Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-111: Remove this unreachable code after return. (night-shift-agents:fixtures/sample-code/sq111.js) 
+[2026-12-23T01:41:40.701Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-111... 
+[2026-12-23T01:41:44.362Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-111
+Rule: javascript:S1141
+Message: Remove this unreachable code after return.
+Component: night-shift-agents:fixtures/sample-code/sq111.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_1f13021fe776e250
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_1f13021fe776e250
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h18m34.651975584s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_1f13021fe776e250`, or now on another provider's model with `tirion --resume sess_1f13021fe776e250 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T01:41:52.746Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-111
+Rule: javascript:S1141
+Message: Remove this unreachable code after return.
+Component: night-shift-agents:fixtures/sample-code/sq111.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_558c182e19c08f60
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_558c182e19c08f60
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h18m25.894755462s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_558c182e19c08f60`, or now on another provider's model with `tirion --resume sess_558c182e19c08f60 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T01:41:52.748Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T01:56:52.753Z] [ORCHESTRATOR] [INFO] Processing issue 17/25: SQ-FIX-112 
+[2026-12-23T01:56:52.758Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-112: Use array join instead of string concatenation in a loop. (night-shift-agents:fixtures/sample-code/sq112.js) 
+[2026-12-23T01:56:52.773Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-112... 
+[2026-12-23T01:56:57.144Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-112
+Rule: javascript:S6369
+Message: Use array join instead of string concatenation in a loop.
+Component: night-shift-agents:fixtures/sample-code/sq112.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_772ca3e6692736ca
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_772ca3e6692736ca
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h3m22.324138728s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_772ca3e6692736ca`, or now on another provider's model with `tirion --resume sess_772ca3e6692736ca --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T01:57:05.703Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-112
+Rule: javascript:S6369
+Message: Use array join instead of string concatenation in a loop.
+Component: night-shift-agents:fixtures/sample-code/sq112.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_1d07d14b1b9cde64
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_1d07d14b1b9cde64
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h3m13.177155674s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_1d07d14b1b9cde64`, or now on another provider's model with `tirion --resume sess_1d07d14b1b9cde64 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T01:57:05.706Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T02:12:05.713Z] [ORCHESTRATOR] [INFO] Processing issue 18/25: SQ-FIX-113 
+[2026-12-23T02:12:05.720Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-113: Use 'let' or 'const' instead of 'var'. (night-shift-agents:fixtures/sample-code/sq113.js) 
+[2026-12-23T02:12:05.734Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-113... 
+[2026-12-23T02:12:09.635Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-113
+Rule: javascript:S3523
+Message: Use 'let' or 'const' instead of 'var'.
+Component: night-shift-agents:fixtures/sample-code/sq113.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_1aac895d6864c830
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_1aac895d6864c830
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 5h48m9.561925904s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_1aac895d6864c830`, or now on another provider's model with `tirion --resume sess_1aac895d6864c830 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T02:12:18.637Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-113
+Rule: javascript:S3523
+Message: Use 'let' or 'const' instead of 'var'.
+Component: night-shift-agents:fixtures/sample-code/sq113.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_ad1f966cdfc9a28a
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_ad1f966cdfc9a28a
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 5h48m0.570437613s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_ad1f966cdfc9a28a`, or now on another provider's model with `tirion --resume sess_ad1f966cdfc9a28a --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T02:12:18.640Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T02:27:18.650Z] [ORCHESTRATOR] [INFO] Processing issue 19/25: SQ-FIX-114 
+[2026-12-23T02:27:18.656Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-114: Remove this unauthorized console.log statement. (night-shift-agents:fixtures/sample-code/sq114.js) 
+[2026-12-23T02:27:18.675Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-114... 
+[2026-12-23T02:27:22.060Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-114
+Rule: javascript:S106
+Message: Remove this unauthorized console.log statement.
+Component: night-shift-agents:fixtures/sample-code/sq114.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_52fe69ab2aa16ee6
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_52fe69ab2aa16ee6
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 5h32m56.60493388s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_52fe69ab2aa16ee6`, or now on another provider's model with `tirion --resume sess_52fe69ab2aa16ee6 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T02:27:30.907Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-114
+Rule: javascript:S106
+Message: Remove this unauthorized console.log statement.
+Component: night-shift-agents:fixtures/sample-code/sq114.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_672622068edba2c3
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_672622068edba2c3
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 5h32m48.274837659s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_672622068edba2c3`, or now on another provider's model with `tirion --resume sess_672622068edba2c3 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T02:27:30.910Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T02:42:30.924Z] [ORCHESTRATOR] [INFO] Processing issue 20/25: SQ-FIX-115 
+[2026-12-23T02:42:30.929Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-115: Reduce the number of parameters from 8 to at most 4. (night-shift-agents:fixtures/sample-code/sq115.js) 
+[2026-12-23T02:42:30.946Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-115... 
+[2026-12-23T02:42:35.324Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-115
+Rule: javascript:S107
+Message: Reduce the number of parameters from 8 to at most 4.
+Component: night-shift-agents:fixtures/sample-code/sq115.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_6ecb126e3f9fc0ee
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_6ecb126e3f9fc0ee
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 5h17m44.159916235s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_6ecb126e3f9fc0ee`, or now on another provider's model with `tirion --resume sess_6ecb126e3f9fc0ee --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T02:42:44.211Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-115
+Rule: javascript:S107
+Message: Reduce the number of parameters from 8 to at most 4.
+Component: night-shift-agents:fixtures/sample-code/sq115.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_36b87fec59a6cd08
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_36b87fec59a6cd08
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 5h17m35.000237747s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_36b87fec59a6cd08`, or now on another provider's model with `tirion --resume sess_36b87fec59a6cd08 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T02:42:44.214Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T02:57:44.217Z] [ORCHESTRATOR] [INFO] Processing issue 21/25: SQ-FIX-116 
+[2026-12-23T02:57:44.224Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-116: Review parameters and bitwise operators order. (night-shift-agents:fixtures/sample-code/sq116.js) 
+[2026-12-23T02:57:44.243Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-116... 
+[2026-12-23T02:57:48.516Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-116
+Rule: javascript:S2234
+Message: Review parameters and bitwise operators order.
+Component: night-shift-agents:fixtures/sample-code/sq116.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_a65a771dc9a09def
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_a65a771dc9a09def
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 5h2m30.871418374s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_a65a771dc9a09def`, or now on another provider's model with `tirion --resume sess_a65a771dc9a09def --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T02:57:57.497Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-116
+Rule: javascript:S2234
+Message: Review parameters and bitwise operators order.
+Component: night-shift-agents:fixtures/sample-code/sq116.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_d8c6cd62e6763d29
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_d8c6cd62e6763d29
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 5h2m21.770048118s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_d8c6cd62e6763d29`, or now on another provider's model with `tirion --resume sess_d8c6cd62e6763d29 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T02:57:57.500Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T03:12:57.503Z] [ORCHESTRATOR] [INFO] Processing issue 22/25: SQ-FIX-117 
+[2026-12-23T03:12:57.510Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-117: Refactor error catch block to handle specific exceptions. (night-shift-agents:fixtures/sample-code/sq117.js) 
+[2026-12-23T03:12:57.526Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-117... 
+[2026-12-23T03:13:01.498Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-117
+Rule: javascript:S1142
+Message: Refactor error catch block to handle specific exceptions.
+Component: night-shift-agents:fixtures/sample-code/sq117.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_4eabf61ed5f0177c
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_4eabf61ed5f0177c
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 4h47m17.724008791s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_4eabf61ed5f0177c`, or now on another provider's model with `tirion --resume sess_4eabf61ed5f0177c --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T03:13:09.364Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-117
+Rule: javascript:S1142
+Message: Refactor error catch block to handle specific exceptions.
+Component: night-shift-agents:fixtures/sample-code/sq117.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_381492856ebbab0b
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_381492856ebbab0b
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 4h47m9.23812945s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_381492856ebbab0b`, or now on another provider's model with `tirion --resume sess_381492856ebbab0b --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T03:13:09.367Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T03:28:09.381Z] [ORCHESTRATOR] [INFO] Processing issue 23/25: SQ-FIX-118 
+[2026-12-23T03:28:09.386Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-118: Rename 'x_local' which shadows an outer parameter/variable. (night-shift-agents:fixtures/sample-code/sq118.js) 
+[2026-12-23T03:28:09.402Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-118... 
+[2026-12-23T03:28:13.494Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-118
+Rule: javascript:S1117
+Message: Rename 'x_local' which shadows an outer parameter/variable.
+Component: night-shift-agents:fixtures/sample-code/sq118.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_40e43792b0e7cccb
+tirion: failed after 2s, no tool calls, gemini-3.5-flash-lite, session sess_40e43792b0e7cccb
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 4h32m5.791142202s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_40e43792b0e7cccb`, or now on another provider's model with `tirion --resume sess_40e43792b0e7cccb --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T03:28:21.431Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-118
+Rule: javascript:S1117
+Message: Rename 'x_local' which shadows an outer parameter/variable.
+Component: night-shift-agents:fixtures/sample-code/sq118.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_f10a1c292652cfee
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_f10a1c292652cfee
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 4h31m57.157093761s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_f10a1c292652cfee`, or now on another provider's model with `tirion --resume sess_f10a1c292652cfee --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T03:28:21.434Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T03:43:21.440Z] [ORCHESTRATOR] [INFO] Processing issue 24/25: SQ-FIX-119 
+[2026-12-23T03:43:21.443Z] [FIXER] [INFO] Starting fix for issue SQ-FIX-119: Do not use 'eval()'. (night-shift-agents:fixtures/sample-code/sq119.js) 
+[2026-12-23T03:43:21.457Z] [FIXER] [INFO] Invoking Tirion via CLI for issue SQ-FIX-119... 
+[2026-12-23T03:43:25.146Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 1/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-119
+Rule: javascript:S1527
+Message: Do not use 'eval()'.
+Component: night-shift-agents:fixtures/sample-code/sq119.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_ab96a5293d93c5e5
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_ab96a5293d93c5e5
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 4h16m53.96272011s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_ab96a5293d93c5e5`, or now on another provider's model with `tirion --resume sess_ab96a5293d93c5e5 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T03:43:33.241Z] [FIXER] [WARN] Tirion execution failed/timed out (attempt 2/2): Command failed: C:\Users\hp\AppData\Local\Programs\tirion\tirion.exe --prompt Please fix the following SonarQube issue in our repository:
+Issue Key: SQ-FIX-119
+Rule: javascript:S1527
+Message: Do not use 'eval()'.
+Component: night-shift-agents:fixtures/sample-code/sq119.js
+
+To run the tests do NOT use npm or bare node. Run this exact command: C:\Program Files\nodejs\node.exe --test src/**/*.test.js
+
+Please inspect the code, apply the necessary fix directly, and ensure no regressions are introduced.
+tirion: session sess_ffab83555e9f0ac5
+tirion: failed after 1s, no tool calls, gemini-3.5-flash-lite, session sess_ffab83555e9f0ac5
+error: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 4h16m45.330693777s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_ffab83555e9f0ac5`, or now on another provider's model with `tirion --resume sess_ffab83555e9f0ac5 --build-provider-profile <profile> --build-base-model <id>`
+ 
+[2026-12-23T03:43:33.243Z] [ORCHESTRATOR] [INFO] Quota-aware pacing: waiting between issues... 
+[2026-12-23T03:58:33.256Z] [REPORTER] [INFO] Generating morning report... 
+[2026-12-23T03:58:33.283Z] [REPORTER] [INFO] Morning report written successfully to C:\Users\hp\Documents\night-shift-agents\reports\morning-report-2026-12-23.md 
+[2026-12-23T03:58:33.284Z] [ORCHESTRATOR] [INFO] Morning report generated successfully. 
+[2026-12-23T03:58:33.284Z] [ORCHESTRATOR] [INFO] FINAL EXIT REASON: RUN_HOURS elapsed 
